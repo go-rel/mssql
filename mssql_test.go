@@ -90,7 +90,7 @@ func TestAdapter_specs(t *testing.T) {
 
 	// Constraint specs
 	// Unique and Foreign constraint is not fully supported.
-	// Because of driver bug, any error occurred when inserting is treated as unique constraint error.
+	// An empty OUTPUT result with no driver error is still treated as a unique constraint violation.
 	// specs.UniqueConstraintOnUpdate(t, repo)
 	specs.ForeignKeyConstraintOnUpdate(t, repo)
 	specs.CheckConstraintOnUpdate(t, repo)
