@@ -12,10 +12,10 @@ github.com/AzureAD/microsoft-authentication-library-for-go v1.8.0 h1:Nljr4q1GRA/
 github.com/AzureAD/microsoft-authentication-library-for-go v1.8.0/go.mod h1:Y33QHnf0FfdVewFFISOGe20mkZbxX4H839o955/PoeI=
 github.com/fsnotify/fsnotify v1.6.0 h1:n+5WquG0fcWoWp6xPWfHdbskMCQaFnG6PfBrh1Ky4HY=
 github.com/fsnotify/fsnotify v1.6.0/go.mod h1:sl3t1tCWJFWoRz9R8WJCbQihKKwmorjAbSClcnxKAGw=
-github.com/go-rel/rel v0.43.0 h1:0rIK4Mot7XQtMRg81HXoWhcuPJfbUmbpLZUspN0hnD4=
-github.com/go-rel/rel v0.43.0/go.mod h1:cx+wYNvWTrjNPamozm8sYaIjdmNWQYc7rhenwyVib6c=
-github.com/go-rel/sql v0.17.0 h1:ldwI7ctxEAmXb1Dy0AiECbAPAkT43NEImzUjMdGPVlo=
-github.com/go-rel/sql v0.17.0/go.mod h1:JxiiqL4lOcK+/2UBYuGnQewBCYe2BptCcRQuhHFcv5o=
+github.com/go-rel/rel v0.44.0 h1:ReKa3gxphTFxBfhZmkCc78X2P35TWrAfe1OEEvBqapE=
+github.com/go-rel/rel v0.44.0/go.mod h1:M2VSrlM1vGcAeJAKBhiFMcrVTo8e/2JqLhzxRIknKzQ=
+github.com/go-rel/sql v0.17.1-0.20270102132652-e1654f505a10 h1:unW1wMxc++GwMf4NFRHzsgcWmuIg4foK0m8Ojs03qDA=
+github.com/go-rel/sql v0.17.1-0.20270102132652-e1654f505a10/go.mod h1:bBxl2A5HrWp7JZzTXFEmEiPFYsNWn4yTHYrUv35ApFA=
 github.com/golang-jwt/jwt/v5 v5.3.1 h1:kYf81DTWFe7t+1VvL7eS+jKFVWaUnK9cB1qbwn63YCY=
 github.com/golang-jwt/jwt/v5 v5.3.1/go.mod h1:fxCRLWMO43lRc8nhHWY6LGqRcf+1gQWArsqaEUEa5bE=
 github.com/golang-sql/civil v0.0.0-20220223132316-b832511892a9 h1:au07oEsX2xN0ktxqI+Sida1w446QrXBRJ0nee3SNZlA=
