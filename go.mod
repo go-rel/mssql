@@ -3,8 +3,8 @@ module github.com/go-rel/mssql
 go 1.25.0
 
 require (
-	github.com/go-rel/rel v0.43.0
-	github.com/go-rel/sql v0.17.0
+	github.com/go-rel/rel v0.44.0
+	github.com/go-rel/sql v0.18.0
 	github.com/microsoft/go-mssqldb v1.12.0
 	github.com/stretchr/testify v1.12.1
 )
