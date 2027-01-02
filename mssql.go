@@ -32,53 +32,44 @@ func (m MSSQL) Begin(ctx context.Context) (rel.Adapter, error) {
 
 // Insert inserts a record to database and returns its id.
 func (m MSSQL) Insert(ctx context.Context, query rel.Query, primaryField string, mutates map[string]rel.Mutate, onConflict rel.OnConflict) (interface{}, error) {
-	var (
-		id              int64
-		statement, args = m.InsertBuilder.Build(query.Table, primaryField, mutates, onConflict)
-		rows, err       = m.DoQuery(ctx, statement, args)
-	)
-
-	defer rows.Close()
-	if err == nil && rows.Next() {
-		rows.Scan(&id)
+	statement, args := m.InsertBuilder.Build(query.Table, primaryField, mutates, onConflict)
+	ids, err := m.insertIDs(ctx, statement, args, primaryField != "")
+	if len(ids) == 0 {
+		return int64(0), err
 	}
-
-	// hack for go-mssqldb driver which doesn't return unique error correctly.
-	if primaryField != "" && id == 0 {
-		return id, rel.ConstraintError{
-			Type: rel.UniqueConstraint,
-			Err:  err,
-		}
-	}
-	return id, err
+	return ids[0], nil
 }
 
 // InsertAll inserts multiple records to database and returns its ids.
 func (m MSSQL) InsertAll(ctx context.Context, query rel.Query, primaryField string, fields []string, bulkMutates []map[string]rel.Mutate, onConflict rel.OnConflict) ([]interface{}, error) {
-	var (
-		ids             []interface{}
-		statement, args = m.InsertAllBuilder.Build(query.Table, primaryField, fields, bulkMutates, onConflict)
-		rows, err       = m.DoQuery(ctx, statement, args)
-	)
+	statement, args := m.InsertAllBuilder.Build(query.Table, primaryField, fields, bulkMutates, onConflict)
+	return m.insertIDs(ctx, statement, args, primaryField != "")
+}
 
+func (m MSSQL) insertIDs(ctx context.Context, statement string, args []interface{}, expectIDs bool) ([]interface{}, error) {
+	rows, err := m.DoQuery(ctx, statement, args)
+	if err != nil {
+		return nil, m.ErrorMapper(err)
+	}
 	defer rows.Close()
-	if err == nil {
-		for rows.Next() {
-			var id int64
-			rows.Scan(&id)
-			ids = append(ids, id)
+
+	var ids []interface{}
+	for rows.Next() {
+		var id int64
+		if err := rows.Scan(&id); err != nil {
+			return nil, m.ErrorMapper(err)
 		}
+		ids = append(ids, id)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, m.ErrorMapper(err)
 	}
 
-	// hack for go-mssqldb driver which doesn't return unique error correctly.
-	if primaryField != "" && len(ids) == 0 {
-		return ids, rel.ConstraintError{
-			Type: rel.UniqueConstraint,
-			Err:  err,
-		}
+	// Some go-mssqldb versions return no output and no error for a duplicate key.
+	if expectIDs && len(ids) == 0 {
+		return nil, rel.ConstraintError{Type: rel.UniqueConstraint}
 	}
-
-	return ids, err
+	return ids, nil
 }
 
 // Name of database adapter.
