@@ -4,7 +4,7 @@ go 1.25.0
 
 require (
 	github.com/go-rel/rel v0.44.0
-	github.com/go-rel/sql v0.17.1-0.20270102132652-e1654f505a10
+	github.com/go-rel/sql v0.18.0
 	github.com/microsoft/go-mssqldb v1.12.0
 	github.com/stretchr/testify v1.12.1
 )
