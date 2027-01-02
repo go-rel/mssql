@@ -32,6 +32,8 @@ jobs:
       - name: Run go test ./...
         env:
           MSSQL_DATABASE: sqlserver://sa:REL2021-mssql@localhost:1433
+          # SQL Server randomly generates a certificate with negative serial number, which is rejected by go
+          GODEBUG: x509negativeserial=1
         run: |
           sleep 15
           go test -race -tags=all -coverprofile=coverage.txt -covermode=atomic ./...
